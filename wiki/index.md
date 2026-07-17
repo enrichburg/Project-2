@@ -6,6 +6,7 @@ a command-line Eliza chatbot written in C++.
 ## Pages
 
 - [Project design](design.md) - overall workflow, data flow, and file organization.
+- [Project 2 Design Document](../Project_2_Design_Document.docx) - submission-ready Word document.
 - [Main driver component](components/main.md) - program startup and conversation loop.
 - [Eliza component](components/myeliza.md) - class data, methods, and response rules.
 - [Verification](components/verification.md) - build steps and manual test cases.

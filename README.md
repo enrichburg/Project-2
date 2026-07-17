@@ -47,7 +47,8 @@ The exact response is randomly selected, so the wording can change between runs.
 
 The [wiki](wiki/index.md) contains the project design and component pages. Start
 with [design.md](wiki/design.md) for the system workflow, then read the component
-pages for the driver, chatbot class, and verification plan.
+pages for the driver, chatbot class, and verification plan. The submission-ready
+Word version is [Project_2_Design_Document.docx](Project_2_Design_Document.docx).
 
 ## Limitations
 
