@@ -1,0 +1,34 @@
+# Verification
+
+## Build check
+
+Compile with warnings enabled:
+
+```text
+g++ -std=c++17 -Wall -Wextra main.cpp myEliza.cpp -o project2
+```
+
+The project should compile without errors. Warnings should be reviewed before
+submission because they can identify unused or incorrectly declared code.
+
+## Manual test cases
+
+| Test | Input | Expected result |
+|---|---|---|
+| Immediate exit | `bye` | Greeting, then farewell; no response message. |
+| Normal input | `I am nervous`, then `bye` | One generic response, then farewell. |
+| Repeat threshold | Same sentence three times | First two are generic; third is a repeat response. |
+| Reset counter | Sentence A, sentence A, sentence B | Sentence B receives a generic response. |
+| Several turns | Multiple different sentences | Program continues until lowercase `bye`. |
+
+## Randomness
+
+The exact response text is not fixed because `rand()` selects from a list. Tests
+should check the response category and allowed message list rather than expecting
+one exact random sentence.
+
+## Limits
+
+The current program is case-sensitive. `Bye` and `BYE` do not end the loop. It
+also compares complete strings, so capitalization and extra spaces can make two
+otherwise similar inputs different.
