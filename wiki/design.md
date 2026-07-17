@@ -43,6 +43,22 @@ other inputs receive a generic response.
 `GenericResponse` chooses one of four messages. `RepeatResponse` chooses one of
 three messages. Both use `rand()` to select the message.
 
+The final project expands response generation into eight major regex components:
+
+1. Generic verbs, such as have, purchase, travel, know, and learn.
+2. Love and relationships, such as spouses, partners, and family.
+3. Concerns, such as hate, killing, suicide, fear, and danger.
+4. Financial topics, such as money, savings, investments, and bankruptcy.
+5. Wellbeing, such as exercise, vitamins, relaxing, and sleeping.
+6. Education, such as courses, university, studying, and school.
+7. Entertainment, such as concerts, movies, dancing, restaurants, and hobbies.
+8. Other and fallback responses for input that does not match a specialized list.
+
+Together these components must provide at least 50 distinct regular-expression
+patterns. `regex_match()` is used for complete-pattern checks, `regex_search()` is
+used to find a topic inside a sentence, and `regex_replace()` is used to build a
+response from captured text.
+
 ## Data flow
 
 The input string first enters `main.cpp`, then is passed to `SetUserInput`. The
@@ -56,15 +72,18 @@ set a response category. Finally, the driver calls the matching response method.
 | `main.cpp` | Creates the chatbot and controls the conversation loop. |
 | `myEliza.h` | Declares the `myEliza` class, methods, and private data. |
 | `myEliza.cpp` | Defines the class methods and response messages. |
+| `README.txt` | Required text instructions, group members, compile, and run steps. |
 | `README.md` | Explains how to build, run, and understand the project. |
 | `wiki/` | Holds the design and component documentation. |
 
 ## Data storage
 
 The chatbot uses a vector for input history and simple scalar members for its
-current input, response type, repeat counter, and random response number. No file
-or database is required because the conversation only lasts while the program is
-running.
+current input, response type, repeat counter, and random response number. The final
+pattern data can be organized as records containing a regex, a response template,
+and a category name. This keeps matching separate from the conversation loop and
+makes the required 50 or more patterns easier to count and test. No database is
+required because the conversation only lasts while the program is running.
 
 ## Component dependencies
 

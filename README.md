@@ -9,7 +9,10 @@ two response types:
 1. A generic response for normal input.
 2. A repeat response when the user enters the same input three times in a row.
 
-The conversation ends when the user types `bye` in lowercase.
+The conversation ends when the user types `bye` in lowercase. The assignment's
+final implementation is planned around regular-expression matching and
+substitution. The current source is an early milestone with generic and repeated
+responses; the category pages describe the required final design.
 
 ## Build and run
 
@@ -49,6 +52,7 @@ The [wiki](wiki/index.md) contains the project design and component pages. Start
 with [design.md](wiki/design.md) for the system workflow, then read the component
 pages for the driver, chatbot class, and verification plan. The submission-ready
 Word version is [Project_2_Design_Document.docx](Project_2_Design_Document.docx).
+The course also requires a text README, which is provided as [README.txt](README.txt).
 
 ## Limitations
 

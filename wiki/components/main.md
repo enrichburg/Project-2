@@ -1,26 +1,23 @@
 # Main Driver Component
 
-## Purpose
+## Brief Description
 
 The main driver controls the order of the conversation. It is responsible for
 starting the chatbot, passing user input to the class, and ending the program.
 
-## Data used
+## Data Storage and Maintenance
 
 The driver creates one `myEliza` object and uses one local `string` named
 `userInput`. The object keeps the longer-term conversation state.
 
-## Inputs
+The driver does not own the full conversation history. It keeps the current input
+string and passes it to the `myEliza` object, which maintains the history and
+response state.
+
+## Functionality
 
 - Text entered by the user through standard input.
 - The public methods of `myEliza`.
-
-## Outputs
-
-- Greeting and farewell messages.
-- Responses selected by the `myEliza` object.
-
-## Order of operations
 
 1. Construct `myEliza`.
 2. Call `greet()`.
@@ -28,6 +25,9 @@ The driver creates one `myEliza` object and uses one local `string` named
 4. While the input is not `bye`, store it and choose a response.
 5. Read the next input.
 6. Call `farewell()` after the loop.
+
+The main loop passes every non-`bye` sentence to the chatbot. It does not use a
+menu or require a special input format.
 
 ## File
 

@@ -21,6 +21,13 @@ submission because they can identify unused or incorrectly declared code.
 | Reset counter | Sentence A, sentence A, sentence B | Sentence B receives a generic response. |
 | Several turns | Multiple different sentences | Program continues until lowercase `bye`. |
 
+## Final regex checks
+
+The final implementation must demonstrate at least 50 distinct regular-expression
+patterns. The test plan should include successful and unsuccessful cases for every
+major category, plus evidence that `regex_match()`, `regex_search()`, and
+`regex_replace()` are all used.
+
 ## Randomness
 
 The exact response text is not fixed because `rand()` selects from a list. Tests

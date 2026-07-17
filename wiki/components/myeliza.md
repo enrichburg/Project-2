@@ -1,11 +1,11 @@
 # Eliza Component
 
-## Purpose
+## Brief Description
 
 The `myEliza` class stores the chatbot's conversation state and generates the
 responses shown to the user.
 
-## Data used
+## Data Storage and Maintenance
 
 - `userInputs`: vector containing the complete input history.
 - `userInput`: most recent input string.
@@ -13,17 +13,17 @@ responses shown to the user.
 - `repeatCount`: number of consecutive matches after the current input.
 - `randomResponse`: number used to select a message.
 
-## Inputs
+## Functionality
 
 `SetUserInput` receives one string from the driver. The other public methods use
 the state already stored in the object.
 
-## Outputs
+The final version will also maintain regex patterns and response templates for each
+category page in this wiki. It will use `regex_match()` for complete-pattern checks,
+`regex_search()` for finding category phrases in a sentence, and `regex_replace()`
+for substitution responses.
 
-The class prints a greeting, farewell, generic response, or repeat response. It
-also makes the selected response type available through `GetResponseType`.
-
-## Main methods
+### Main methods
 
 | Method | Job |
 |---|---|
@@ -36,7 +36,7 @@ also makes the selected response type available through `GetResponseType`.
 | `GenericResponse()` | Prints one of four normal responses. |
 | `RepeatResponse()` | Prints one of three repeated-input responses. |
 
-## Repeat rule
+### Repeat rule
 
 The class compares the newest input with the previous input. Two successful
 comparisons mean that the same text was entered three times in a row, so the repeat
