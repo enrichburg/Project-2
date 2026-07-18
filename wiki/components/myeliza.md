@@ -9,7 +9,7 @@ responses shown to the user.
 
 - `userInputs`: vector containing the complete input history.
 - `userInput`: most recent input string.
-- `responseType`: either `repeat` or `Generic`.
+- `responseType`: `generic`, `repeat`, or `no_input`.
 - `repeatCount`: number of consecutive matches after the current input.
 - `randomResponse`: number used to select a message.
 
@@ -31,10 +31,12 @@ for substitution responses.
 | `greet()` | Prints the opening message. |
 | `farewell()` | Prints the closing message. |
 | `SetUserInput()` | Saves input and updates the repeat counter. |
-| `SetResponseType()` | Chooses `repeat` or `Generic`. |
+| `SetResponseType()` | Chooses `generic`, `repeat`, or `no_input`. |
 | `GetResponseType()` | Returns the selected category. |
-| `GenericResponse()` | Prints one of four normal responses. |
+| `GenericResponse()` | Applies current regex rules or prints one of four fallback responses. |
 | `RepeatResponse()` | Prints one of three repeated-input responses. |
+| `NoInputResponse()` | Prints one of three responses for blank input. |
+| `makeUppercase()` | Converts captured response text to uppercase. |
 
 ### Repeat rule
 
@@ -50,5 +52,6 @@ response is selected. Any different input resets the counter.
 ## Verification
 
 Check that the first two matching inputs still receive generic responses and that
-the third matching input receives a repeat response. Entering a different sentence
-after a repetition should reset the counter.
+the third matching input receives a repeat response. Blank input should receive a
+no-input response. Entering a different sentence after a repetition should reset
+the counter.

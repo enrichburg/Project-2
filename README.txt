@@ -18,8 +18,8 @@ Start the executable:
 
 On Windows, run project2.exe instead.
 
-The program reads natural-language sentences. Type bye in lowercase to end the
-conversation.
+The program reads natural-language sentences. Type bye or Bye to end the
+conversation. Blank input receives a no-input response.
 
 PROJECT DOCUMENTATION
 

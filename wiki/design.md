@@ -7,12 +7,12 @@ flowchart TD
     A[Start program] --> B[Create myEliza object]
     B --> C[Print greeting]
     C --> D[Read user input]
-    D --> E{Input is bye?}
+    D --> E{Input is bye or Bye?}
     E -- Yes --> F[Print farewell]
     F --> G[End program]
     E -- No --> H[Store input and update repeat count]
     H --> I[Choose response type]
-    I --> J{Repeat count is at least 2?}
+    I --> J{Blank input or repeat count at least 2?}
     J -- Yes --> K[Print repeat response]
     J -- No --> L[Print generic response]
     K --> D
@@ -24,7 +24,7 @@ flowchart TD
 ### Conversation control
 
 The driver starts the chatbot, prints the greeting, reads input, and repeats the
-conversation until the user types `bye`.
+conversation until the user types `bye` or `Bye`.
 
 ### Input history
 
@@ -34,14 +34,15 @@ increases; otherwise it resets to zero.
 
 ### Response selection
 
-`SetResponseType` changes `responseType` to `repeat` after two consecutive repeated
-comparisons. This means the third identical entry receives a repeat response. All
-other inputs receive a generic response.
+`SetResponseType` changes `responseType` to `no_input` for blank input, or to
+`repeat` after two consecutive repeated comparisons. This means the third identical
+entry receives a repeat response. All other inputs receive a generic response.
 
 ### Response generation
 
-`GenericResponse` chooses one of four messages. `RepeatResponse` chooses one of
-three messages. Both use `rand()` to select the message.
+`GenericResponse` applies the current regex rules and otherwise chooses one of four
+fallback messages. `RepeatResponse` and `NoInputResponse` each choose from three
+messages. Random fallback responses use `rand()`.
 
 The final project expands response generation into eight major regex components:
 

@@ -4,15 +4,16 @@
 
 This project is a small command-line version of the classic Eliza chatbot. The
 program greets the user, reads one line at a time, and prints a response. It has
-two response types:
+three response types:
 
-1. A generic response for normal input.
+1. Pattern-based or random generic responses for normal input.
 2. A repeat response when the user enters the same input three times in a row.
+3. A no-input response for blank input.
 
-The conversation ends when the user types `bye` in lowercase. The assignment's
-final implementation is planned around regular-expression matching and
-substitution. The current source is an early milestone with generic and repeated
-responses; the category pages describe the required final design.
+The conversation ends when the user types `bye` or `Bye`. The assignment's final
+implementation is planned around a larger regular-expression category system and
+substitution. The current source is an early milestone with a smaller set of
+regex-based generic responses, repeat handling, and blank-input handling.
 
 ## Build and run
 
@@ -56,7 +57,7 @@ The course also requires a text README, which is provided as [README.txt](README
 
 ## Limitations
 
-- Only the exact lowercase input `bye` ends the conversation.
+- Only `bye` and `Bye` end the conversation.
 - The program detects repeated complete strings, not similar sentences.
 - Generic and repeat responses are selected with `rand()`, so a run is not fully
   deterministic.

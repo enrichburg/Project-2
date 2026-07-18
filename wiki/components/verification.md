@@ -16,10 +16,12 @@ submission because they can identify unused or incorrectly declared code.
 | Test | Input | Expected result |
 |---|---|---|
 | Immediate exit | `bye` | Greeting, then farewell; no response message. |
+| Capitalized exit | `Bye` | Greeting, then farewell; no response message. |
 | Normal input | `I am nervous`, then `bye` | One generic response, then farewell. |
+| Blank input | Empty line, then `bye` | One no-input response, then farewell. |
 | Repeat threshold | Same sentence three times | First two are generic; third is a repeat response. |
 | Reset counter | Sentence A, sentence A, sentence B | Sentence B receives a generic response. |
-| Several turns | Multiple different sentences | Program continues until lowercase `bye`. |
+| Several turns | Multiple different sentences | Program continues until `bye` or `Bye`. |
 
 ## Final regex checks
 
@@ -36,6 +38,6 @@ one exact random sentence.
 
 ## Limits
 
-The current program is case-sensitive. `Bye` and `BYE` do not end the loop. It
-also compares complete strings, so capitalization and extra spaces can make two
+The current program accepts `bye` and `Bye`; `BYE` does not end the loop. It also
+compares complete strings, so capitalization and extra spaces can make two
 otherwise similar inputs different.
