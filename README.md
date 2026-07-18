@@ -36,16 +36,18 @@ On Windows, the executable may be named `project2.exe`.
 ```text
 HOW DO YOU DO? PLEASE TELL ME YOUR PROBLEM.
 I am tired
-TELL ME MORE ABOUT THAT.
+HOW LONG HAVE YOU BEEN TIRED?
 I am tired
-I SEE.
+HOW LONG HAVE YOU BEEN TIRED?
 I am tired
 YOU'VE ALREADY SAID THAT.
 bye
 GOODBYE. THANK YOU FOR TALKING TO ME.
 ```
 
-The exact response is randomly selected, so the wording can change between runs.
+The exact fallback, repeat, and no-input wording is selected with `rand()`, so
+tests should check the response category and allowed message list rather than one
+specific random sentence.
 
 ## Documentation
 
@@ -59,7 +61,7 @@ The course also requires a text README, which is provided as [README.txt](README
 
 - Only `bye` and `Bye` end the conversation.
 - The program detects repeated complete strings, not similar sentences.
-- Generic and repeat responses are selected with `rand()`, so a run is not fully
-  deterministic.
-- The regular-expression header is included for possible future extensions, but
-  the current implementation does not use regular expressions.
+- Fallback generic, repeat, and no-input messages are selected with `rand()`; exact
+  wording is not part of the behavioral contract.
+- The current implementation uses a small set of regular-expression rules; the
+  larger 50-pattern category system remains planned final work.

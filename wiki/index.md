@@ -1,9 +1,9 @@
 # Project 2 Wiki
 
-This wiki describes the CSCE 2110 Project 2 design and current implementation. The
-program is a command-line Eliza chatbot written in C++. The final design uses
-regular expressions to classify natural-language sentences and substitute parts of
-the user's input into responses.
+This wiki describes the CSCE 2110 Project 2 design and current Milestone 1
+implementation. The program is a command-line Eliza chatbot written in C++. The
+current code uses a small set of inline regular-expression checks, while the final
+design plans separate topic components and substitution rules.
 
 ## Pages
 
@@ -24,10 +24,10 @@ the user's input into responses.
 ## High-level description
 
 The program has one driver and one main class. `main.cpp` controls the conversation.
-`myEliza` stores the user's input history, applies the response components in a
-defined order, and prints a response. Each category uses regex patterns and
-replacement rules. A general fallback ensures that every user input receives a
-response.
+`myEliza` stores the user's input history, applies the current inline response rules,
+and prints a response. The category pages document the planned final organization;
+they are not all implemented in this milestone. A general fallback ensures that
+every user input receives a response.
 
 The project intentionally uses a simple design. Each method has one main job, and
 the data needed by the conversation is kept inside the `myEliza` object.

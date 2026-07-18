@@ -12,11 +12,14 @@ flowchart TD
     F --> G[End program]
     E -- No --> H[Store input and update repeat count]
     H --> I[Choose response type]
-    I --> J{Blank input or repeat count at least 2?}
-    J -- Yes --> K[Print repeat response]
-    J -- No --> L[Print generic response]
+    I --> J{Blank input?}
+    J -- Yes --> K[Print no-input response]
+    J -- No --> L{Repeat count at least 2?}
+    L -- Yes --> M[Print repeat response]
+    L -- No --> N[Print generic response]
     K --> D
-    L --> D
+    M --> D
+    N --> D
 ```
 
 ## Functionality components
