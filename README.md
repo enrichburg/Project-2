@@ -1,17 +1,28 @@
-# Project-2 myEliza
+CSCE 2110 PROJECT 2: ELIZA CHATBOT
 
-CSCE 2110 Group 8 members:
-Zachary Yandell, Nicholas Richburg
+Group members:
+- Zac Yandell
+- Nicholas Richburg
 
-## How to Compile
+COMPILE
 
-Make sure all files are located in the same directory. In the terminal type:
-```sh
-g++ main.cpp myEliza.cpp
-```
+Use a C++ compiler from this folder:
 
-## How to run
+g++ -std=c++17 -Wall -Wextra main.cpp myEliza.cpp -o project2
 
-```sh
-./a.out        (./a.exe on Windows)
-```
+RUN
+
+Start the executable:
+
+./project2
+
+On Windows, run project2.exe instead.
+
+The program reads natural-language sentences. Type bye in lowercase to end the
+conversation.
+
+PROJECT DOCUMENTATION
+
+The wiki folder contains the high-level design and one page for each major
+response component. Project_2_Design_Document.docx is the submission-ready design
+document.
