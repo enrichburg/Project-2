@@ -29,6 +29,15 @@ class myEliza {
         void GenericResponse();
         void RepeatResponse();
         void NoInputResponse();
+        void ConsernResponse();
+        void RelationshipResponse();
+        void FinancialResponse();
+        void WellbeingResponse();
+        void EducationResponse();
+        void EntertainmentResponse();
+        void NonsenseResponse();
+
+        int CheckForRepeats();
 
         // converts a string to uppercase for responses
         string makeUppercase(string input);
