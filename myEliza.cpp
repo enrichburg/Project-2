@@ -17,7 +17,7 @@ void myEliza::SetUserInput(string input) {
 int myEliza::CheckForRepeats() {
     repeatCount = 0;
     if (userInputs.size() >= 1) {
-        for (int i = 0; i < userInputs.size(); ++i) {
+        for (size_t i = 0; i < userInputs.size(); ++i) {
             if (userInputs.at(i) == userInput) {
                 repeatCount++;
             }
@@ -36,16 +36,16 @@ void myEliza::SetResponseType() {
     else if (regex_search(userInput, regex(".*love.*|.*like.*|.*relationship.*|.*friend.*|.*family.*|.*spouse.*|.*date.*|.*partner.*"))) {
         responseType = "relationship";
     }
-    else if (regex_search(userInput, regex(".*exercise.*|.*vitamins.*|.*relaxing.*|.*sleeping.*"))) {
+    else if (regex_search(userInput, regex(".*exercise.*|.*vitamin.*|.*relax.*|.*sleep.*|.*stress.*|.*health.*|.*diet.*"))) {
         responseType = "wellbeing";
     }
-    else if (regex_search(userInput, regex(".*money.*|.*savings.*|.*investments.*|.*bankruptcy.*"))) {
+    else if (regex_search(userInput, regex(".*money.*|.*saving.*|.*invest.*|.*bankrupt.*|.*debt.*|.*financial.*|.*job.*|.*work.*"))) {
         responseType = "financial";
     }
-    else if (regex_search(userInput, regex(".*courses.*|.*university.*|.*college.*|.*studying.*|.*education.*|.*student.*"))) {
+    else if (regex_search(userInput, regex(".*course.*|.*university.*|.*college.*|.*studi.*|.*education.*|.*student.*|.*school.*|.*teacher.*|.*exam.*"))) {
         responseType = "education";
     }
-    else if (regex_search(userInput, regex(".*concert.*|.*movies.*|.*dancing.*|.*restaurant.*|.*bar.*"))) {
+    else if (regex_search(userInput, regex(".*concert.*|.*movie.*|.*danc.*|.*restaurant.*|.*bar.*|.*game.*|.*hobby.*|.*music.*"))) {
         responseType = "entertainment";
     }
     else if (userInput == "" || regex_search(userInput, regex("^\\s*$"))) {
@@ -72,25 +72,27 @@ string myEliza::makeUppercase(string input) {
     return input;
 }
 
-// TO DO: make suitable responses
 void myEliza::ConsernResponse() {
     if (regex_search(userInput, regex(".*suicide.*"))) {
-        cout << "" << endl;
+        cout << "I'M VERY CONCERNED ABOUT WHAT YOU'RE GOING THROUGH. PLEASE CONTACT EMERGENCY SERVICES OR A CRISIS HOTLINE NOW, AND TELL SOMEONE YOU TRUST." << endl;
     }
     else if (regex_search(userInput, regex(".*kill.*"))) {
-        cout << "" << endl;
+        cout << "THOUGHTS OF KILLING OR BEING KILLED ARE SERIOUS. PLEASE MOVE AWAY FROM ANY DANGER AND CONTACT EMERGENCY SERVICES OR SOMEONE YOU TRUST." << endl;
     }
     else if (regex_search(userInput, regex(".*die.*"))) {
-        cout << "" << endl;
+        cout << "TALKING ABOUT DEATH CAN SIGNAL A SERIOUS CRISIS. ARE YOU IN IMMEDIATE DANGER? PLEASE CONTACT EMERGENCY SERVICES OR A CRISIS HOTLINE." << endl;
     }
     else if (regex_search(userInput, regex(".*hurt.*"))) {
-        cout << "" << endl;
+        cout << "I'M SORRY YOU'RE HURTING. PLEASE TELL SOMEONE YOU TRUST AND SEEK IMMEDIATE HELP IF YOU MAY HURT YOURSELF OR SOMEONE ELSE." << endl;
     }
     else if (regex_search(userInput, regex(".*hate.*"))) {
-        cout << "" << endl;
+        cout << "THAT SOUNDS LIKE A VERY INTENSE FEELING. WHAT HAPPENED TO MAKE YOU FEEL THIS WAY?" << endl;
     }
     else if (regex_search(userInput, regex(".*harm.*"))) {
-        cout << "" << endl;
+        cout << "YOUR SAFETY MATTERS. PLEASE MOVE AWAY FROM ANYTHING YOU COULD USE TO CAUSE HARM AND CONTACT SOMEONE YOU TRUST." << endl;
+    }
+    else {
+        cout << "I'M CONCERNED ABOUT YOU. CAN YOU TELL ME MORE ABOUT WHAT IS HAPPENING?" << endl;
     }
 }
 
@@ -116,19 +118,81 @@ void myEliza::RelationshipResponse() {
 }
 
 void myEliza::FinancialResponse() {
-    // TO DO: Implement financial response logic
+    if (regex_search(userInput, regex(".*bankrupt.*"))) {
+        cout << "WHAT HAS LED YOU TO THINK ABOUT BANKRUPTCY?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*debt.*"))) {
+        cout << "HOW DOES YOUR DEBT AFFECT YOU?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*saving.*|.*money.*"))) {
+        cout << "WHAT ARE YOU HOPING TO SAVE MONEY FOR?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*invest.*"))) {
+        cout << "WHAT INTERESTS YOU ABOUT INVESTING?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*job.*|.*work.*"))) {
+        cout << "HOW DO YOU FEEL ABOUT YOUR WORK?" << endl;
+    }
+    else {
+        cout << "WHAT CONCERNS YOU MOST ABOUT YOUR FINANCES?" << endl;
+    }
 }
 
 void myEliza::WellbeingResponse() {
-    // TO DO: Implement wellbeing response logic
+    if (regex_search(userInput, regex(".*exercise.*"))) {
+        cout << "WHAT KIND OF EXERCISE DO YOU ENJOY?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*vitamin.*|.*diet.*"))) {
+        cout << "WHAT MADE YOU START THINKING ABOUT YOUR NUTRITION?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*sleep.*"))) {
+        cout << "HOW HAS YOUR SLEEP BEEN AFFECTING YOU?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*stress.*|.*relax.*"))) {
+        cout << "WHAT HELPS YOU MANAGE YOUR STRESS?" << endl;
+    }
+    else {
+        cout << "HOW HAVE YOU BEEN FEELING PHYSICALLY AND EMOTIONALLY?" << endl;
+    }
 }
 
 void myEliza::EducationResponse() {
-    // TO DO: Implement education response logic
+    if (regex_search(userInput, regex(".*exam.*|.*test.*"))) {
+        cout << "WHAT PART OF THE EXAM ARE YOU MOST CONCERNED ABOUT?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*studi.*|.*learn.*"))) {
+        cout << "WHAT ARE YOU CURRENTLY STUDYING?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*teacher.*|.*professor.*"))) {
+        cout << "HOW DO YOU FEEL ABOUT YOUR TEACHER?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*course.*|.*class.*"))) {
+        cout << "WHAT DO YOU THINK OF YOUR COURSES?" << endl;
+    }
+    else {
+        cout << "WHAT DO YOU FIND MOST INTERESTING ABOUT YOUR EDUCATION?" << endl;
+    }
 }
 
 void myEliza::EntertainmentResponse() {
-    // TO DO: Implement entertainment response logic
+    if (regex_search(userInput, regex(".*concert.*|.*music.*"))) {
+        cout << "WHAT KIND OF MUSIC DO YOU ENJOY?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*movie.*"))) {
+        cout << "WHAT KIND OF MOVIES DO YOU LIKE?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*danc.*"))) {
+        cout << "WHAT DO YOU ENJOY ABOUT DANCING?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*restaurant.*|.*bar.*"))) {
+        cout << "WHAT DO YOU LIKE ABOUT GOING THERE?" << endl;
+    }
+    else if (regex_search(userInput, regex(".*game.*|.*hobby.*"))) {
+        cout << "TELL ME MORE ABOUT YOUR HOBBY." << endl;
+    }
+    else {
+        cout << "WHAT DO YOU LIKE TO DO FOR FUN?" << endl;
+    }
 }
 
 void myEliza::GenericResponse() {

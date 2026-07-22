@@ -13,7 +13,7 @@ int main() {
         eliza.SetUserInput(userInput);
         eliza.SetResponseType();
 
-        if (eliza.GetResponseType() == "consern") {
+        if (eliza.GetResponseType() == "concern") {
             eliza.ConsernResponse();
         }
         else if (eliza.GetResponseType() == "repeat") {
@@ -27,6 +27,12 @@ int main() {
         }
         else if (eliza.GetResponseType() == "financial") {
             eliza.FinancialResponse();
+        }
+        else if (eliza.GetResponseType() == "education") {
+            eliza.EducationResponse();
+        }
+        else if (eliza.GetResponseType() == "entertainment") {
+            eliza.EntertainmentResponse();
         }
         else if (eliza.GetResponseType() == "no_input") {
             eliza.NoInputResponse();
